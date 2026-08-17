@@ -1,0 +1,784 @@
+[
+  {
+    "app_id": 1,
+    "name": "Salesforce",
+    "category": "CRM and Sales",
+    "pass1": {
+      "id": 1,
+      "name": "Salesforce",
+      "category": "CRM and Sales",
+      "hint": "salesforce.com",
+      "one_liner": "Salesforce is a leading CRM platform for sales, service, marketing, and analytics.",
+      "auth_methods": [
+        "OAuth2"
+      ],
+      "self_serve": "gated",
+      "self_serve_notes": "Requires a Salesforce org (typically paid, though free developer orgs exist) and admin-configured External Client App/Connected App with OAuth 2.0; new connected app creation is now restricted as of Spring '26.",
+      "api_surface": "Broad REST/SOAP APIs covering CRM objects, plus Composio toolkit with 184 tools and 7 triggers.",
+      "has_existing_mcp": true,
+      "composio_toolkit_slug": "salesforce",
+      "buildability_verdict": "partial",
+      "blocker": "Requires configuring an org-level External Client App/Connected App with admin access; connected app creation restricted as of Spring '26.",
+      "evidence_url": "https://docs.composio.dev/toolkits/salesforce",
+      "evidence_quote": "Creating connected apps is restricted as of Spring '26... we recommend using external client apps instead.",
+      "confidence": 0.6,
+      "notes": "Composio confirms a mature toolkit exists; web evidence confirms OAuth2 API access but requires org setup, which is gated behind admin/org provisioning rather than pure self-serve signup.",
+      "source": "composio_toolkit"
+    },
+    "pass2": {
+      "id": 1,
+      "name": "Salesforce",
+      "category": "CRM and Sales",
+      "hint": "salesforce.com",
+      "one_liner": "Salesforce is a leading CRM platform integrating sales, service, marketing, and analytics.",
+      "auth_methods": [
+        "OAuth2"
+      ],
+      "self_serve": "gated",
+      "self_serve_notes": "Evidence shows OAuth2 setup requires configuring an External Client App or Connected App at the org/admin level, and new connected app creation is restricted as of Spring '26; no evidence of free/self-serve credential acquisition without an org and admin access.",
+      "api_surface": "Broad REST/SOAP APIs covering CRM objects, plus Composio toolkit with 184 tools and 7 triggers.",
+      "has_existing_mcp": true,
+      "composio_toolkit_slug": "salesforce",
+      "buildability_verdict": "partial",
+      "blocker": "Requires org-level admin configuration of External Client App/Connected App; connected app creation restricted as of Spring '26.",
+      "evidence_url": "https://docs.composio.dev/toolkits/salesforce",
+      "evidence_quote": "Creating connected apps is restricted as of Spring \"'26. You can continue to use existing connected apps during and after Spring \"'26. However, we recommend using external client apps instead.",
+      "confidence": 0.55,
+      "notes": "No quote confirms free/self-serve developer signup; evidence only documents OAuth2 mechanics and admin-level app configuration requirements, so self_serve remains 'gated' rather than confirmed self-serve.",
+      "source": "composio_toolkit"
+    },
+    "human": {
+      "checked": true,
+      "fields": {
+        "self_serve": {
+          "pass1_correct": false,
+          "pass2_correct": false,
+          "note": "Free self-serve Developer Edition signup (developer.salesforce.com/signup) gives full OAuth2 connected-app API access with no sales contact \u2014 both passes wrongly said 'gated'."
+        },
+        "auth_methods": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "OAuth2 confirmed correct by Salesforce's own REST API docs."
+        },
+        "buildability_verdict": {
+          "pass1_correct": false,
+          "pass2_correct": false,
+          "note": "Should be ready_today given the free self-serve dev org; both passes said partial."
+        }
+      }
+    }
+  },
+  {
+    "app_id": 14,
+    "name": "Front",
+    "category": "Support and Helpdesk",
+    "pass1": {
+      "id": 14,
+      "name": "Front",
+      "category": "Support and Helpdesk",
+      "hint": "front.com",
+      "one_liner": "Front is a shared inbox and collaboration platform that centralizes customer communications for support teams.",
+      "auth_methods": [
+        "API key",
+        "OAuth2"
+      ],
+      "self_serve": "gated",
+      "self_serve_notes": "Requires company admin access to Front settings to create apps and generate API tokens/OAuth credentials; not available to any developer without account admin rights.",
+      "api_surface": "Core REST API supporting private/public app integrations, channels, plugins, connectors, webhooks, and triggers; API key and OAuth auth for private/public apps respectively.",
+      "has_existing_mcp": true,
+      "composio_toolkit_slug": "front",
+      "buildability_verdict": "partial",
+      "blocker": "Must be a company admin within a Front account to create apps and obtain API credentials, limiting self-serve access for arbitrary developers.",
+      "evidence_url": "https://docs.composio.dev/toolkits/front",
+      "evidence_quote": "You must be a company admin to create or manage apps.",
+      "confidence": 0.6,
+      "notes": "Composio already has a toolkit for Front with API_KEY auth documented, but web evidence shows credential creation requires admin role in a Front account, which is a partial gate rather than fully open self-serve.",
+      "source": "composio_toolkit"
+    },
+    "pass2": {
+      "id": 14,
+      "name": "Front",
+      "category": "Support and Helpdesk",
+      "hint": "front.com",
+      "one_liner": "Front is a shared inbox and collaboration platform that centralizes customer communications for support teams.",
+      "auth_methods": [
+        "API key",
+        "OAuth2"
+      ],
+      "self_serve": "self_serve",
+      "self_serve_notes": "Admin of a Front account can generate API tokens and OAuth credentials directly in-app without contacting Front Support; requires having a Front account/admin role but no sales/paid-plan gating mentioned.",
+      "api_surface": "Core API integrations, plugins, channel types; API tokens and OAuth 2.0 credentials (Client ID/Secret) managed via Developers page.",
+      "has_existing_mcp": true,
+      "composio_toolkit_slug": "front",
+      "buildability_verdict": "ready_today",
+      "blocker": "",
+      "evidence_url": "https://docs.composio.dev/toolkits/front",
+      "evidence_quote": "You no longer have to contact Front Support to obtain OAuth credentials for your apps. You can now obtain your client ID, secret, and specify redirect URLs directly in Front for new apps.",
+      "confidence": 0.55,
+      "notes": "Downgraded confidence slightly since admin privilege requirement is a minor gate, but evidence explicitly shows self-serve credential generation without Front Support/sales involvement; no mention of paid plan requirement.buildability_verdict corrected to ready_today given self-serve credential access.",
+      "source": "composio_toolkit"
+    },
+    "human": {
+      "checked": true,
+      "fields": {
+        "self_serve": {
+          "pass1_correct": true,
+          "pass2_correct": false,
+          "note": "Front has no clear perpetual free tier \u2014 API access ships on paid plans only (admin can self-serve generate keys within a paid account, but getting the account itself isn't free). Pass 1's 'gated' was right; pass 2 flipped to 'self_serve' incorrectly."
+        },
+        "auth_methods": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "API key + OAuth2 both confirmed by Front's docs."
+        },
+        "buildability_verdict": {
+          "pass1_correct": true,
+          "pass2_correct": false,
+          "note": "Pass 1's 'partial' (gated behind paid plan) was more accurate than pass 2's 'ready_today'."
+        }
+      }
+    }
+  },
+  {
+    "app_id": 24,
+    "name": "Lark (Larksuite)",
+    "category": "Communications and Messaging",
+    "pass1": {
+      "id": 24,
+      "name": "Lark (Larksuite)",
+      "category": "Communications and Messaging",
+      "hint": "open.larksuite.com",
+      "one_liner": "Lark (Larksuite) is an enterprise collaboration suite with an Open Platform offering APIs for messaging, docs, contacts, and calendar.",
+      "auth_methods": [
+        "OAuth2",
+        "Token",
+        "API key"
+      ],
+      "self_serve": "self_serve",
+      "self_serve_notes": "Developers can register a custom app in the Developer Console and get App ID/App Secret to generate tenant_access_token or user_access_token themselves, no sales contact mentioned.",
+      "api_surface": "Server APIs for messaging, contacts, docs, calendar, with tenant_access_token and user_access_token auth via HTTP headers.",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "ready_today",
+      "blocker": "",
+      "evidence_url": "https://open.larksuite.com/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM",
+      "evidence_quote": "Log in to the Developer Console and select the specified app. On the Credentials & Basic Info page, obtain the App ID and App Secret of the app.",
+      "confidence": 0.7,
+      "notes": "Evidence focuses on auth token mechanism; broader self-serve app creation process assumed typical of open platform docs.",
+      "source": "web_search"
+    },
+    "pass2": {
+      "id": 24,
+      "name": "Lark (Larksuite)",
+      "category": "Communications and Messaging",
+      "hint": "open.larksuite.com",
+      "one_liner": "Lark (Larksuite) is an enterprise collaboration suite with an Open Platform offering APIs for messaging, docs, contacts, and calendar.",
+      "auth_methods": [
+        "OAuth2",
+        "Token",
+        "API key"
+      ],
+      "self_serve": "self_serve",
+      "self_serve_notes": "Developers can register a custom app in the Developer Console and obtain App ID/App Secret themselves to generate tenant_access_token or user_access_token; evidence describes a self-service console flow with no mention of sales approval.",
+      "api_surface": "Server APIs for messaging, contacts, docs, calendar, with tenant_access_token and user_access_token auth via HTTP headers.",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "ready_today",
+      "blocker": "",
+      "evidence_url": "https://open.larksuite.com/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM",
+      "evidence_quote": "Log in to the Developer Console and select the specified app. On the Credentials & Basic Info page, obtain the App ID and App Secret of the app.",
+      "confidence": 0.6,
+      "notes": "Evidence documents the token acquisition mechanism via Developer Console but does not explicitly confirm free/self-serve account creation without approval; confidence lowered since self-serve claim is inferred rather than directly stated in evidence text.",
+      "source": "web_search"
+    },
+    "human": {
+      "checked": true,
+      "fields": {
+        "self_serve": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "Lark Open Platform lets any developer register a free custom app and self-serve app credentials \u2014 matches both passes."
+        },
+        "auth_methods": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "OAuth2/Token/API key all appear in Lark's own docs."
+        },
+        "buildability_verdict": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "ready_today is correct for both."
+        }
+      }
+    }
+  },
+  {
+    "app_id": 32,
+    "name": "Meta Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "pass1": {
+      "id": 32,
+      "name": "Meta Ads",
+      "category": "Marketing, Ads, Email and Social",
+      "hint": "developers.facebook.com/docs/marketing-apis",
+      "one_liner": "API for creating, managing, and analyzing ads across Facebook, Instagram, Messenger, and WhatsApp.",
+      "auth_methods": [
+        "OAuth2",
+        "API key",
+        "Token"
+      ],
+      "self_serve": "self_serve",
+      "self_serve_notes": "Developers register as a Meta Developer, create an app, and get default Limited Access to the Marketing API without needing sales contact, though higher access tiers may require app review.",
+      "api_surface": "Broad Marketing API covering campaign creation, ad management, insights, and access across Meta platforms (Facebook, Instagram, Messenger, WhatsApp); Composio toolkit exposes 51 tools.",
+      "has_existing_mcp": true,
+      "composio_toolkit_slug": "metaads",
+      "buildability_verdict": "ready_today",
+      "blocker": "",
+      "evidence_url": "https://docs.composio.dev/toolkits/metaads",
+      "evidence_quote": "You authorize your app by selecting the Marketing API product, which grants default Limited Access",
+      "confidence": 0.7,
+      "notes": "Full production access may require app review/business verification for higher permission tiers, but basic self-serve dev access is documented.",
+      "source": "composio_toolkit"
+    },
+    "pass2": {
+      "id": 32,
+      "name": "Meta Ads",
+      "category": "Marketing, Ads, Email and Social",
+      "hint": "developers.facebook.com/docs/marketing-apis",
+      "one_liner": "API for creating, managing, and analyzing ads across Facebook, Instagram, Messenger, and WhatsApp.",
+      "auth_methods": [
+        "OAuth2",
+        "API key",
+        "Token"
+      ],
+      "self_serve": "unknown",
+      "self_serve_notes": "Evidence shows registration as Meta Developer and app creation steps, but does not explicitly state that credentials are free/self-serve without approval; the specific 'Limited Access' quote from prior extraction is not present in the given evidence text.",
+      "api_surface": "Broad Marketing API covering campaign creation, ad management, insights, and access across Meta platforms (Facebook, Instagram, Messenger, WhatsApp); Composio toolkit exposes 51 tools.",
+      "has_existing_mcp": true,
+      "composio_toolkit_slug": "metaads",
+      "buildability_verdict": "partial",
+      "blocker": "Evidence does not confirm self-serve credential access vs. gated app review/business verification requirements.",
+      "evidence_url": "https://docs.composio.dev/toolkits/metaads",
+      "evidence_quote": "To use the Marketing API, you must follow some key steps to set up your environment and gain access to the API's features... Meta Developer account... Create an app... Authorization and authentication",
+      "confidence": 0.45,
+      "notes": "Prior extraction's self-serve claim quote does not appear in the provided evidence; downgraded pending confirmation of whether app review is required before use.",
+      "source": "composio_toolkit"
+    },
+    "human": {
+      "checked": true,
+      "fields": {
+        "self_serve": {
+          "pass1_correct": false,
+          "pass2_correct": true,
+          "note": "Meta Marketing API grants only Limited/dev access by default; meaningful production access needs App Review + Business Verification \u2014 pass 1's confident 'self_serve' overclaimed this; pass 2's 'unknown' is closer to the real gate."
+        },
+        "auth_methods": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "OAuth2/API key/Token all correct per Meta's docs."
+        },
+        "buildability_verdict": {
+          "pass1_correct": false,
+          "pass2_correct": true,
+          "note": "partial (pass 2) is more accurate than ready_today (pass 1) given the App Review gate."
+        }
+      }
+    }
+  },
+  {
+    "app_id": 44,
+    "name": "Salesforce Commerce Cloud",
+    "category": "Ecommerce",
+    "pass1": {
+      "id": 44,
+      "name": "Salesforce Commerce Cloud",
+      "category": "Ecommerce",
+      "hint": "developer.salesforce.com/docs/commerce",
+      "one_liner": "Salesforce B2C Commerce Cloud's SCAPI offers Shopper and Admin APIs authorized via OAuth 2.1 JWT access tokens.",
+      "auth_methods": [
+        "OAuth2"
+      ],
+      "self_serve": "unknown",
+      "self_serve_notes": "Docs describe technical auth flow (SLAS clients, Account Manager API clients) but don't state whether obtaining a Commerce Cloud instance/org or API client access requires a paid plan or sales contact.",
+      "api_surface": "SCAPI Shopper APIs and Admin APIs covering B2C Commerce storefront and merchandising operations, authorized via SLAS or Account Manager OAuth 2.1 flows.",
+      "has_existing_mcp": true,
+      "composio_toolkit_slug": "salesforce",
+      "buildability_verdict": "partial",
+      "blocker": "Requires an existing Salesforce B2C Commerce Cloud org/instance to create API clients; unclear if this is self-serve or requires a paid contract with Salesforce.",
+      "evidence_url": "https://docs.composio.dev/toolkits/salesforce",
+      "evidence_quote": "Shopper API token | Create a SLAS client (guide), then call the `/token` endpoint",
+      "confidence": 0.4,
+      "notes": "Composio already has a broad toolkit (184 tools) for generic Salesforce, but this evidence is specific to Commerce Cloud's SCAPI which likely requires an enterprise Commerce Cloud license, not confirmed self-serve.",
+      "source": "composio_toolkit"
+    },
+    "pass2": {
+      "id": 44,
+      "name": "Salesforce Commerce Cloud",
+      "category": "Ecommerce",
+      "hint": "developer.salesforce.com/docs/commerce",
+      "one_liner": "Salesforce B2C Commerce Cloud's SCAPI offers Shopper and Admin APIs authorized via OAuth 2.1 JWT access tokens.",
+      "auth_methods": [
+        "OAuth2"
+      ],
+      "self_serve": "unknown",
+      "self_serve_notes": "Docs describe technical auth flow (SLAS clients, Account Manager API clients) but require an existing Commerce Cloud org/instance; nothing in the evidence states a developer can obtain such an org or Account Manager access for free or on trial.",
+      "api_surface": "SCAPI Shopper APIs and Admin APIs covering B2C Commerce storefront and merchandising operations, authorized via SLAS or Account Manager OAuth 2.1 flows.",
+      "has_existing_mcp": true,
+      "composio_toolkit_slug": "salesforce",
+      "buildability_verdict": "partial",
+      "blocker": "Requires an existing Salesforce B2C Commerce Cloud org/instance to create API clients; evidence does not confirm self-serve access or free trial availability.",
+      "evidence_url": "https://docs.composio.dev/toolkits/salesforce",
+      "evidence_quote": "Shopper API token | Create a SLAS client (guide), then call the `/token` endpoint (SLAS overview). | Admin API token | Create an API client in Account Manager (guide), then POST to `oauth2/access_token`.",
+      "confidence": 0.35,
+      "notes": "Composio already has a broad toolkit (184 tools) for generic Salesforce, but this evidence is specific to Commerce Cloud's SCAPI, which likely requires an enterprise Commerce Cloud license; no quote confirms self-serve credential provisioning.",
+      "source": "composio_toolkit"
+    },
+    "human": {
+      "checked": true,
+      "fields": {
+        "self_serve": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "SCAPI requires an existing enterprise Commerce Cloud org; 'unknown' is a defensible, appropriately conservative call given the evidence available in both passes."
+        },
+        "auth_methods": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "OAuth2 confirmed."
+        },
+        "buildability_verdict": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "partial is reasonable for an enterprise-gated API surface."
+        }
+      }
+    }
+  },
+  {
+    "app_id": 45,
+    "name": "Magento (Adobe Commerce)",
+    "category": "Ecommerce",
+    "pass1": {
+      "id": 45,
+      "name": "Magento (Adobe Commerce)",
+      "category": "Ecommerce",
+      "hint": "developer.adobe.com/commerce",
+      "one_liner": "Adobe Commerce (Magento) offers a REST/GraphQL API for ecommerce operations, with OAuth2/token-based auth depending on deployment (SaaS vs PaaS).",
+      "auth_methods": [
+        "OAuth2",
+        "Token",
+        "Other"
+      ],
+      "self_serve": "gated",
+      "self_serve_notes": "Requires an Adobe Commerce as a Cloud Service license and Adobe Developer Console access; for self-hosted/PaaS, admin token or OAuth1.0a integration setup requires admin/backend access, not a simple public signup.",
+      "api_surface": "REST API (and GraphQL in Magento generally), with authentication via Adobe IMS OAuth2 for SaaS or admin/customer tokens/OAuth1.0a for PaaS deployments.",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "partial",
+      "blocker": "Requires an existing Adobe Commerce as a Cloud Service license or admin-level Magento instance access; no simple free self-serve developer signup evident.",
+      "evidence_url": "https://developer.adobe.com/commerce/webapi/rest/authentication/",
+      "evidence_quote": "Environment preparation: Adobe Commerce as a Cloud Service license, Adobe Developer Console access",
+      "confidence": 0.55,
+      "notes": "Evidence focuses on SaaS (Adobe Commerce Cloud) auth; PaaS/on-prem Magento auth methods mentioned but not detailed. No explicit free trial or self-serve signup process described.",
+      "source": "web_search"
+    },
+    "pass2": {
+      "id": 45,
+      "name": "Magento (Adobe Commerce)",
+      "category": "Ecommerce",
+      "hint": "developer.adobe.com/commerce",
+      "one_liner": "Adobe Commerce (Magento) offers a REST/GraphQL API for ecommerce operations, with OAuth2/token-based auth depending on deployment (SaaS vs PaaS).",
+      "auth_methods": [
+        "OAuth2",
+        "Token",
+        "Other"
+      ],
+      "self_serve": "gated",
+      "self_serve_notes": "Requires an Adobe Commerce as a Cloud Service license and Adobe Developer Console access; for PaaS, admin/integration token or OAuth1.0a setup requires admin backend access. No evidence of free/self-serve signup.",
+      "api_surface": "REST API with authentication via Adobe IMS OAuth2 for SaaS, or admin/customer tokens/OAuth1.0a for PaaS deployments.",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "partial",
+      "blocker": "Requires an existing Adobe Commerce as a Cloud Service license or admin-level Magento instance access; no simple free self-serve developer signup evident.",
+      "evidence_url": "https://developer.adobe.com/commerce/webapi/rest/authentication/",
+      "evidence_quote": "Prerequisites: Environment preparation: - Adobe Commerce as a Cloud Service license - Adobe Developer Console access",
+      "confidence": 0.55,
+      "notes": "Evidence focuses on SaaS (Adobe Commerce Cloud) auth; PaaS/on-prem Magento auth methods mentioned but not detailed. No explicit free trial or self-serve signup process described in the evidence.",
+      "source": "web_search"
+    },
+    "human": {
+      "checked": true,
+      "fields": {
+        "self_serve": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "Adobe Commerce as a Cloud Service requires a license \u2014 correctly called 'gated' in both passes."
+        },
+        "auth_methods": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "OAuth2/Token/Other reasonably captures the SaaS-vs-PaaS auth split."
+        },
+        "buildability_verdict": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "partial is correct."
+        }
+      }
+    }
+  },
+  {
+    "app_id": 58,
+    "name": "Sherlock",
+    "category": "Data, SEO and Scraping",
+    "pass1": {
+      "id": 58,
+      "name": "Sherlock",
+      "category": "Data, SEO and Scraping",
+      "hint": "github.com/sherlock-project/sherlock",
+      "one_liner": "Sherlock is an OSINT command-line tool for hunting usernames across social networks; the evidence retrieved instead describes unrelated third-party 'Sherlock' APIs (email verification, Ansys Sherlock, Sherlock.im) with no connection to the GitHub project.",
+      "auth_methods": [
+        "API key"
+      ],
+      "self_serve": "unknown",
+      "self_serve_notes": "Evidence is about a different, unrelated 'Sherlock' product (emailsherlock.com API); the actual GitHub sherlock-project tool is a local CLI script, not a hosted API with auth.",
+      "api_surface": "No official hosted API; sherlock-project is a Python CLI tool run locally that scrapes username availability across sites\u2014no evidence of any REST/API surface for the actual project.",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "blocked",
+      "blocker": "The evidence provided does not pertain to the actual Sherlock OSINT tool (github.com/sherlock-project/sherlock); that project has no public API, only a CLI script.",
+      "evidence_url": "https://www.emailsherlock.com/api/docs",
+      "evidence_quote": "Authenticate with your API key in the X-API-Key header.",
+      "confidence": 0.15,
+      "notes": "Search evidence is a mismatch: it describes unrelated products also named 'Sherlock' (email verification API, Ansys Sherlock CAE tool, Sherlock.im). The actual github.com/sherlock-project/sherlock is an open-source username-search CLI tool with no hosted API, so it is not buildable as an agent tool via API integration.",
+      "source": "web_search"
+    },
+    "pass2": {
+      "id": 58,
+      "name": "Sherlock",
+      "category": "Data, SEO and Scraping",
+      "hint": "github.com/sherlock-project/sherlock",
+      "one_liner": "Sherlock is an OSINT CLI tool for hunting usernames across social networks; the evidence retrieved is about an unrelated 'Sherlock' email verification API, not the GitHub project.",
+      "auth_methods": [
+        "API key"
+      ],
+      "self_serve": "unknown",
+      "self_serve_notes": "Evidence describes a different product (emailsherlock.com), not the actual sherlock-project GitHub CLI tool, which has no hosted API or auth at all.",
+      "api_surface": "No official hosted API for the actual sherlock-project tool; it is a locally-run Python CLI script scraping username availability. Evidence provided is for an unrelated third-party API.",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "blocked",
+      "blocker": "Evidence does not pertain to the actual Sherlock OSINT tool; that project has no public API, only a CLI script, so self-serve claims cannot be grounded for it.",
+      "evidence_url": "https://www.emailsherlock.com/api/docs",
+      "evidence_quote": "Authenticate with your API key in the X-API-Key header.",
+      "confidence": 0.1,
+      "notes": "Quote is from an unrelated 'Sherlock' product (emailsherlock.com email verification API), not github.com/sherlock-project/sherlock. Cannot ground any self_serve/auth claim about the actual target app in this evidence.",
+      "source": "web_search"
+    },
+    "human": {
+      "checked": true,
+      "fields": {
+        "self_serve": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "Genuinely unknown given the tool has no hosted API at all \u2014 both passes correctly hedged rather than guessing."
+        },
+        "auth_methods": {
+          "pass1_correct": false,
+          "pass2_correct": false,
+          "note": "The real sherlock-project CLI has no auth at all (it's a local script); both passes inherited 'API key' from the wrong evidence source (emailsherlock.com), which they explicitly flagged as a mismatch but didn't fully correct in this field."
+        },
+        "buildability_verdict": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "blocked is correct (no hosted API to build against) \u2014 right answer, reached via the right reasoning (no usable evidence) even though the auth_methods field wasn't fully cleaned up."
+        }
+      }
+    }
+  },
+  {
+    "app_id": 66,
+    "name": "Neo4j",
+    "category": "Developer, Infra and Data platforms",
+    "pass1": {
+      "id": 66,
+      "name": "Neo4j",
+      "category": "Developer, Infra and Data platforms",
+      "hint": "neo4j.com/docs/api",
+      "one_liner": "Graph database platform with a Query API secured via basic or SSO-based bearer authentication, self-hosted or managed via Neo4j Aura.",
+      "auth_methods": [
+        "API key",
+        "OAuth2",
+        "Basic",
+        "Token"
+      ],
+      "self_serve": "unknown",
+      "self_serve_notes": "Self-hosted Neo4j has no self-serve API credential portal\u2014admins configure auth via server config/SSO; Aura cloud offering (not covered in evidence) may differ.",
+      "api_surface": "Query API with Basic/Bearer auth; broader database access via Cypher and drivers; Composio toolkit exposes 21 tools with API_KEY/OAuth2/S2S_OAuth2.",
+      "has_existing_mcp": true,
+      "composio_toolkit_slug": "neo4j",
+      "buildability_verdict": "partial",
+      "blocker": "No documented self-serve API key issuance; auth is admin-configured (native, LDAP, SSO) rather than a developer signup flow.",
+      "evidence_url": "https://docs.composio.dev/toolkits/neo4j",
+      "evidence_quote": "Authentication is managed by the database administrator through the server configuration",
+      "confidence": 0.55,
+      "notes": "Composio catalog confirms an existing toolkit with broad auth support, but web evidence focuses on self-hosted Enterprise auth setup, not a self-serve API key portal; Aura's self-serve credential process wasn't directly evidenced.",
+      "source": "composio_toolkit"
+    },
+    "pass2": {
+      "id": 66,
+      "name": "Neo4j",
+      "category": "Developer, Infra and Data platforms",
+      "hint": "neo4j.com/docs/api",
+      "one_liner": "Graph database platform with a Query API secured via basic or SSO-based bearer authentication, admin-configured rather than self-serve.",
+      "auth_methods": [
+        "API key",
+        "OAuth2",
+        "Basic",
+        "Token"
+      ],
+      "self_serve": "unknown",
+      "self_serve_notes": "Evidence states Neo4j does not provide a self-serve developer portal for generating API credentials; authentication is managed at the server/database level by administrators.",
+      "api_surface": "Query API with Basic/Bearer auth; Composio toolkit exposes 21 tools with API_KEY/OAuth2/S2S_OAuth2 auth modes.",
+      "has_existing_mcp": true,
+      "composio_toolkit_slug": "neo4j",
+      "buildability_verdict": "partial",
+      "blocker": "No documented self-serve API key issuance; credentials are administrator-managed via server config or SSO, not a developer signup flow.",
+      "evidence_url": "https://docs.composio.dev/toolkits/neo4j",
+      "evidence_quote": "Neo4j does not provide a self-serve developer portal for generating API credentials; authentication is managed at the server or database level by administrators",
+      "confidence": 0.55,
+      "notes": "Composio catalog confirms an existing toolkit with broad auth support, but web evidence explicitly states no self-serve credential portal exists for self-hosted Neo4j; Aura's process is not covered in evidence, so self_serve remains unknown rather than gated/self_serve.",
+      "source": "composio_toolkit"
+    },
+    "human": {
+      "checked": true,
+      "fields": {
+        "self_serve": {
+          "pass1_correct": false,
+          "pass2_correct": false,
+          "note": "Neo4j AuraDB's free tier is genuinely self-serve (no sales contact) \u2014 both passes only found self-hosted/admin-managed auth docs and missed the Aura angle, landing on 'unknown' rather than 'self_serve'."
+        },
+        "auth_methods": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "The auth set (API key/OAuth2/Basic/Token) is a reasonable superset covering both self-hosted and Aura."
+        },
+        "buildability_verdict": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "partial is a defensible middle-ground verdict even though self_serve was missed."
+        }
+      }
+    }
+  },
+  {
+    "app_id": 76,
+    "name": "Monday.com",
+    "category": "Productivity and Project Management",
+    "pass1": {
+      "id": 76,
+      "name": "Monday.com",
+      "category": "Productivity and Project Management",
+      "hint": "developer.monday.com",
+      "one_liner": "Monday.com is a work OS/project management platform with a GraphQL API for boards, items, and workflow automation.",
+      "auth_methods": [
+        "API key",
+        "OAuth2"
+      ],
+      "self_serve": "self_serve",
+      "self_serve_notes": "Admins and members can self-serve personal API tokens directly in the Developer Center; guests use OAuth or short-lived tokens.",
+      "api_surface": "GraphQL API at https://api.monday.com/v2 for boards, items, columns, workspaces, and account data; apps can also use OAuth with permission scopes.",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "ready_today",
+      "blocker": "",
+      "evidence_url": "https://developer.monday.com/api-reference/docs/authentication",
+      "evidence_quote": "Admins and members have self-serve access to personal tokens, while guests use OAuth or short-lived tokens.",
+      "confidence": 0.85,
+      "notes": "",
+      "source": "web_search"
+    },
+    "pass2": {
+      "id": 76,
+      "name": "Monday.com",
+      "category": "Productivity and Project Management",
+      "hint": "developer.monday.com",
+      "one_liner": "Monday.com is a work OS/project management platform with a GraphQL API for boards, items, and workflow automation.",
+      "auth_methods": [
+        "API key",
+        "OAuth2"
+      ],
+      "self_serve": "self_serve",
+      "self_serve_notes": "Any user with API access can retrieve their own personal API token directly from the Developer Center, no approval process shown.",
+      "api_surface": "GraphQL API at https://api.monday.com/v2 for boards, items, columns, workspaces, and account data; apps can also use OAuth with permission scopes.",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "ready_today",
+      "blocker": "",
+      "evidence_url": "https://developer.monday.com/api-reference/docs/authentication",
+      "evidence_quote": "All users with API access can follow these steps to access their API token: 1. In your monday.com account, click on your profile picture in the top right corner. 2. Select Developers. This will open the Developer Center in another tab. 3. Click API token > Show. 4. Copy your personal token.",
+      "confidence": 0.75,
+      "notes": "Prior evidence_quote about 'guests use OAuth or short-lived tokens' was not actually present in the raw text and has been removed as unsupported; self_serve claim is grounded in the token-access steps instead.",
+      "source": "web_search"
+    },
+    "human": {
+      "checked": true,
+      "fields": {
+        "self_serve": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "Confirmed self-serve \u2014 any user pulls their own personal API token from the Developer Center."
+        },
+        "auth_methods": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "API key + OAuth2 confirmed."
+        },
+        "buildability_verdict": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "ready_today correct."
+        }
+      }
+    }
+  },
+  {
+    "app_id": 85,
+    "name": "iPayX",
+    "category": "Finance and Fintech",
+    "pass1": {
+      "id": 85,
+      "name": "iPayX",
+      "category": "Finance and Fintech",
+      "hint": "ipayx.ai/docs",
+      "one_liner": "iPayX is a payments/fintech platform (evidence found is actually about unrelated iPOSpays/iPay platforms, not iPayX itself)",
+      "auth_methods": [
+        "API key",
+        "Token"
+      ],
+      "self_serve": "unknown",
+      "self_serve_notes": "Evidence retrieved does not actually pertain to iPayX (ipayx.ai) but to unrelated platforms iPOSpays and iPay; no direct evidence on iPayX's own API access model.",
+      "api_surface": "Unknown/undocumented in evidence; unrelated platforms show REST APIs with JWT-based token auth",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "blocked",
+      "blocker": "No evidence found specific to iPayX (ipayx.ai) API or docs; search returned unrelated companies",
+      "evidence_url": "https://releases.ipospays.com/self-service-api-credentials-and-access",
+      "evidence_quote": "ISO Admins, Agent Office Admins, and Merchant Admins using iPOS Transact API can now generate API Keys and Secret Keys directly from their iPOSpays account",
+      "confidence": 0.1,
+      "notes": "The evidence provided is a mismatch - it discusses iPOSpays.com and i-pay.io, not ipayx.ai. Cannot confidently characterize iPayX's actual API/auth surface.",
+      "source": "web_search"
+    },
+    "pass2": {
+      "id": 85,
+      "name": "iPayX",
+      "category": "Finance and Fintech",
+      "hint": "ipayx.ai/docs",
+      "one_liner": "Evidence is about IXOPAY (documentation.ixopay.com), not iPayX (ipayx.ai) \u2014 mismatch, no direct evidence on iPayX itself",
+      "auth_methods": [
+        "API key"
+      ],
+      "self_serve": "unknown",
+      "self_serve_notes": "The evidence pertains to IXOPAY, an unrelated payments platform, not iPayX (ipayx.ai). It even notes full API access requires a plan upgrade beyond Starter/Growth, so it's not even clearly self-serve for IXOPAY, let alone for iPayX.",
+      "api_surface": "Unknown for iPayX; evidence describes IXOPAY's Provisioning API and BI Data Source APIs with Basic Auth",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "blocked",
+      "blocker": "No evidence found specific to iPayX (ipayx.ai); retrieved evidence is about IXOPAY, a different platform",
+      "evidence_url": "https://documentation.ixopay.com/manual/docs/system-setup/api-keys",
+      "evidence_quote": "Full version: not available for Starter and Growth clients. If you want to get access to all IXOPAY platform features you need to upgrade your plan.",
+      "confidence": 0.1,
+      "notes": "Prior extraction correctly flagged evidence mismatch but attributed auth details to iPayX; this re-check confirms evidence is unrelated (IXOPAY, not iPayX) and additionally shows even IXOPAY's full API access is gated behind a paid plan upgrade, undermining any self-serve claim.",
+      "source": "web_search"
+    },
+    "human": {
+      "checked": true,
+      "fields": {
+        "self_serve": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "Genuinely could not find real iPayX evidence (search returned unrelated iPOSpays/IXOPAY platforms both times) \u2014 'unknown' is the honest, correct call rather than guessing."
+        },
+        "auth_methods": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "Reasonable placeholder given no real evidence was found; appropriately low-confidence."
+        },
+        "buildability_verdict": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "blocked is the right conservative default when no real evidence exists."
+        }
+      }
+    }
+  },
+  {
+    "app_id": 98,
+    "name": "Mermaid CLI",
+    "category": "AI, Research and Media-native",
+    "pass1": {
+      "id": 98,
+      "name": "Mermaid CLI",
+      "category": "AI, Research and Media-native",
+      "hint": "github.com/mermaid-js/mermaid-cli",
+      "one_liner": "Command-line tool to render Mermaid diagram definitions (flowcharts, sequence diagrams, etc.) into images via the mermaid.js library.",
+      "auth_methods": [
+        "None"
+      ],
+      "self_serve": "self_serve",
+      "self_serve_notes": "mermaid-cli is an open-source CLI tool (npm package) run locally; no API keys or accounts needed. Note: the evidence retrieved was actually for an unrelated 'MERMAID' coral reef data API, not the mermaid-cli diagram tool.",
+      "api_surface": "No network API; it's a Node.js CLI wrapper around mermaid.js that converts .mmd diagram definitions to SVG/PNG/PDF locally.",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "partial",
+      "blocker": "The evidence provided is for a completely different product (MERMAID coral reef monitoring data API), not mermaid-js/mermaid-cli, so no direct evidence about the CLI tool itself was retrieved.",
+      "evidence_url": "https://datamermaid.org/documentation/mermaid-api",
+      "evidence_quote": "",
+      "confidence": 0.2,
+      "notes": "Evidence mismatch: search returned datamermaid.org (coral reef data platform) instead of the mermaid-js/mermaid-cli GitHub project. Assessment based on general knowledge of mermaid-cli as an open-source local rendering tool, not on the provided evidence.",
+      "source": "web_search"
+    },
+    "pass2": {
+      "id": 98,
+      "name": "Mermaid CLI",
+      "category": "AI, Research and Media-native",
+      "hint": "github.com/mermaid-js/mermaid-cli",
+      "one_liner": "Command-line tool that converts Mermaid diagram definition files into SVG/PNG/PDF images using the mermaid.js library.",
+      "auth_methods": [
+        "None"
+      ],
+      "self_serve": "self_serve",
+      "self_serve_notes": "This is a local open-source CLI/npm package installed via `npm install -g @mermaid-js/mermaid-cli`; no accounts, credentials, or API keys are involved, per the evidence's description of installation and usage.",
+      "api_surface": "No network API; local Node.js CLI and Node.js API (`run()` function) that reads .mmd files and outputs SVG/PNG/PDF locally.",
+      "has_existing_mcp": false,
+      "composio_toolkit_slug": null,
+      "buildability_verdict": "partial",
+      "blocker": "Tool has no network-facing API/auth surface, so it isn't a typical integration target; an MCP wrapper would just shell out to the local CLI rather than call a remote service.",
+      "evidence_url": "https://github.com/mermaid-js/mermaid-cli/",
+      "evidence_quote": "This is a command-line interface (CLI) for mermaid. It takes a mermaid definition file as input and generates an SVG/PNG/PDF file as output. ## Installation ```sh npm install -g @mermaid-js/mermaid-cli```",
+      "confidence": 0.7,
+      "notes": "Corrected prior extraction's confusion: the GitHub raw page text clearly describes mermaid-js/mermaid-cli itself (not the unrelated MERMAID coral reef API), confirming it's a local, auth-free CLI tool. Lowered confidence slightly since evidence doesn't explicitly discuss MCP feasibility.",
+      "source": "web_search"
+    },
+    "human": {
+      "checked": true,
+      "fields": {
+        "self_serve": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "Correct in both \u2014 it's a local CLI with no auth needed, hence trivially self-serve."
+        },
+        "auth_methods": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "None is correct \u2014 no network API at all."
+        },
+        "buildability_verdict": {
+          "pass1_correct": true,
+          "pass2_correct": true,
+          "note": "partial unchanged between passes; defensible given it's a CLI tool, not a classic REST API."
+        }
+      }
+    }
+  }
+]

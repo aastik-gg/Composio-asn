@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composio App Ops — 100-app research case study</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-1: #fcfcfb;
+    --page: #f9f9f7;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --grid: #e1e0d9;
+    --baseline: #c3c2b7;
+    --border: rgba(11,11,11,0.10);
+    --card-shadow: 0 1px 2px rgba(11,11,11,0.06);
+
+    --series-1: #2a78d6; /* blue */
+    --series-2: #eb6834; /* orange */
+    --series-3: #1baf7a; /* aqua */
+    --series-4: #eda100; /* yellow */
+    --series-5: #e87ba4; /* magenta */
+
+    --status-good: #0ca30c;
+    --status-warning: #fab219;
+    --status-serious: #ec835a;
+    --status-critical: #d03b3b;
+    --status-muted: #898781;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --surface-1: #1a1a19;
+      --page: #0d0d0d;
+      --text-primary: #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted: #898781;
+      --grid: #2c2c2a;
+      --baseline: #383835;
+      --border: rgba(255,255,255,0.10);
+      --card-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      --series-1: #3987e5;
+      --series-2: #d95926;
+      --series-3: #199e70;
+      --series-4: #c98500;
+      --series-5: #d55181;
+      --status-good: #0ca30c;
+      --status-warning: #fab219;
+      --status-serious: #ec835a;
+      --status-critical: #e66767;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --page: #0d0d0d;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --grid: #2c2c2a;
+    --baseline: #383835;
+    --border: rgba(255,255,255,0.10);
+    --card-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+    --status-good: #0ca30c;
+    --status-warning: #fab219;
+    --status-serious: #ec835a;
+    --status-critical: #e66767;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page);
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero { padding: 28px 0 8px; }
+  header.hero h1 { font-size: 1.75rem; margin: 0 0 6px; }
+  header.hero p.sub { color: var(--text-secondary); margin: 0; font-size: 0.98rem; }
+
+  section { margin-top: 40px; }
+  h2 { font-size: 1.25rem; margin: 0 0 14px; }
+  h2 .num { color: var(--text-muted); font-weight: 400; margin-right: 6px; }
+  p.lede { color: var(--text-secondary); max-width: 760px; }
+
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    padding: 18px 20px;
+  }
+
+  /* Stat tiles */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .tile .label { color: var(--text-secondary); font-size: 0.82rem; margin-bottom: 6px; }
+  .tile .value { font-size: 1.9rem; font-weight: 600; }
+  .tile .value small { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+  .tile .note { color: var(--text-muted); font-size: 0.78rem; margin-top: 4px; }
+
+  /* Meters */
+  .meter-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .meter-row .meter-label { width: 190px; flex-shrink: 0; font-size: 0.86rem; color: var(--text-secondary); }
+  .meter-track { flex: 1; height: 20px; background: var(--grid); border-radius: 6px; overflow: hidden; display: flex; }
+  .meter-fill { height: 100%; }
+  .meter-count { width: 90px; text-align: right; font-size: 0.82rem; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+
+  /* Badges */
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
+  .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .badge-good { color: var(--status-good); background: color-mix(in srgb, var(--status-good) 14%, transparent); }
+  .badge-good::before { background: var(--status-good); }
+  .badge-warning { color: #8a5b00; background: color-mix(in srgb, var(--status-warning) 20%, transparent); }
+  .badge-warning::before { background: var(--status-warning); }
+  .badge-serious { color: #8a3f22; background: color-mix(in srgb, var(--status-serious) 18%, transparent); }
+  .badge-serious::before { background: var(--status-serious); }
+  .badge-critical { color: var(--status-critical); background: color-mix(in srgb, var(--status-critical) 14%, transparent); }
+  .badge-critical::before { background: var(--status-critical); }
+  .badge-muted { color: var(--text-muted); background: var(--grid); }
+  .badge-muted::before { background: var(--text-muted); }
+
+  /* Table */
+  .filters { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .filters select, .filters input {
+    background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 10px; font-size: 0.85rem;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--text-muted); font-weight: 600; cursor: pointer; user-select: none; white-space: nowrap; position: sticky; top: 0; background: var(--surface-1); }
+  th:hover { color: var(--text-primary); }
+  tr:hover td { background: color-mix(in srgb, var(--series-1) 5%, transparent); }
+  td.name { font-weight: 600; }
+  td a { color: var(--series-1); text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  .table-scroll { overflow-x: auto; }
+  .one-liner { color: var(--text-secondary); max-width: 260px; }
+
+  /* Architecture / proof */
+  .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+  .flow .step { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 0.85rem; }
+  .flow .arrow { color: var(--text-muted); }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 0.88rem; }
+  .kv dt { color: var(--text-muted); }
+  .kv dd { margin: 0; }
+
+  code, pre { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 0.85rem; }
+  pre { background: var(--grid); padding: 12px 14px; border-radius: 8px; overflow-x: auto; }
+
+  footer { margin-top: 60px; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--grid); padding-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Can Composio build a toolkit for these 100 apps? A researched, verified answer.</h1>
+  <p class="sub">100 apps across 10 categories, researched by an agent (Composio SDK as the tool layer, Claude as the reasoning loop), cross-checked by hand. Read top to bottom in about two minutes.</p>
+</header>
+
+<section id="patterns">
+  <h2><span class="num">01</span>The patterns (the actual point)</h2>
+  <p class="lede">Not the 100 rows — what they say in aggregate.</p>
+  <div class="tiles">
+    <div class="card tile">
+      <div class="label">Dominant auth method</div>
+      <div class="value">{{ patterns.dominant_auth[0] }} <small>{{ patterns.dominant_auth[1] }}/{{ patterns.n }} apps</small></div>
+      <div class="note">of all documented auth schemes across the set</div>
+    </div>
+    <div class="card tile">
+      <div class="label">Self-serve vs gated</div>
+      <div class="value">{{ patterns.self_serve_pct }}% <small>self-serve</small></div>
+      <div class="note">{{ patterns.gated_pct }}% gated · {{ patterns.unknown_pct }}% unknown from evidence</div>
+    </div>
+    <div class="card tile">
+      <div class="label">Most common blocker</div>
+      <div class="value" style="font-size:1.3rem;">{{ patterns.top_blocker[0] }}</div>
+      <div class="note">{{ patterns.top_blocker[1] }} apps flagged this as the main blocker</div>
+    </div>
+    <div class="card tile">
+      <div class="label">Ready-today easy wins</div>
+      <div class="value">{{ patterns.easy_wins|length }} <small>/ {{ patterns.n }}</small></div>
+      <div class="note">documented API + self-serve credentials, no blocker</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:10px;">Self-serve vs gated by category</div>
+    {% for cat, c in patterns.by_category.items() %}
+    <div class="meter-row">
+      <div class="meter-label">{{ cat }}</div>
+      <div class="meter-track">
+        <div class="meter-fill" style="width:{{ (100*c.self_serve/c.total)|round|int }}%; background:var(--status-good);" title="self-serve"></div>
+        <div class="meter-fill" style="width:{{ (100*c.gated/c.total)|round|int }}%; background:var(--status-serious);" title="gated"></div>
+        <div class="meter-fill" style="width:{{ (100*c.unknown/c.total)|round|int }}%; background:var(--text-muted);" title="unknown"></div>
+      </div>
+      <div class="meter-count">{{ c.self_serve }}/{{ c.total }} self-serve</div>
+    </div>
+    {% endfor %}
+    <div style="margin-top:8px; font-size:0.78rem; color:var(--text-muted);">
+      <span class="badge badge-good">self-serve</span> <span class="badge badge-serious">gated</span> <span class="badge badge-muted">unknown</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:10px;">Auth method distribution</div>
+    {% set max_auth = patterns.auth_counter[0][1] if patterns.auth_counter else 1 %}
+    {% for method, count in patterns.auth_counter %}
+    <div class="meter-row">
+      <div class="meter-label">{{ method }}</div>
+      <div class="meter-track"><div class="meter-fill" style="width:{{ (100*count/max_auth)|round|int }}%; background:var(--series-1); border-radius:4px;"></div></div>
+      <div class="meter-count">{{ count }} apps</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <p class="lede" style="margin-top:14px; font-size:0.85rem;">
+    Composio already ships a toolkit for <strong>{{ patterns.composio_covered_count }}/{{ patterns.n }}</strong> of these apps —
+    those records are sourced straight from Composio's own catalog (auth scheme, tool count) rather than a web search.
+    Average self-reported confidence across all 100 records: <strong>{{ (patterns.avg_confidence*100)|round|int }}%</strong>.
+  </p>
+</section>
+
+<section id="findings">
+  <h2><span class="num">02</span>Findings — all 100 apps</h2>
+  <p class="lede">Sortable, filterable. Every row links to its evidence.</p>
+  <div class="filters">
+    <input type="text" id="filter-text" placeholder="Search app name…">
+    <select id="filter-category"><option value="">All categories</option></select>
+    <select id="filter-selfserve"><option value="">Self-serve: all</option><option value="self_serve">self_serve</option><option value="gated">gated</option><option value="unknown">unknown</option></select>
+    <select id="filter-verdict"><option value="">Verdict: all</option><option value="ready_today">ready_today</option><option value="partial">partial</option><option value="blocked">blocked</option></select>
+  </div>
+  <div class="card table-scroll">
+    <table id="findings-table">
+      <thead>
+        <tr>
+          <th data-key="name">App</th>
+          <th data-key="category">Category</th>
+          <th data-key="one_liner">What it does</th>
+          <th data-key="auth_methods">Auth</th>
+          <th data-key="self_serve">Self-serve</th>
+          <th data-key="buildability_verdict">Verdict</th>
+          <th data-key="composio_toolkit_slug">Composio toolkit</th>
+          <th>Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+        <tr data-category="{{ r.category }}" data-selfserve="{{ r.self_serve }}" data-verdict="{{ r.buildability_verdict }}" data-name="{{ r.name|lower }}">
+          <td class="name">{{ r.name }}</td>
+          <td>{{ r.category }}</td>
+          <td class="one-liner">{{ r.one_liner }}</td>
+          <td>{{ r.auth_methods|join(", ") }}</td>
+          <td>
+            {% if r.self_serve == "self_serve" %}<span class="badge badge-good">self-serve</span>
+            {% elif r.self_serve == "gated" %}<span class="badge badge-serious">gated</span>
+            {% else %}<span class="badge badge-muted">unknown</span>{% endif %}
+          </td>
+          <td>
+            {% if r.buildability_verdict == "ready_today" %}<span class="badge badge-good">ready today</span>
+            {% elif r.buildability_verdict == "partial" %}<span class="badge badge-warning">partial</span>
+            {% else %}<span class="badge badge-critical">blocked</span>{% endif %}
+          </td>
+          <td>{{ r.composio_toolkit_slug or "—" }}</td>
+          <td>{% if r.evidence_url %}<a href="{{ r.evidence_url }}" target="_blank" rel="noopener">source ↗</a>{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="agent">
+  <h2><span class="num">03</span>The agent</h2>
+  <p class="lede">
+    <strong>The agent is the LLM (Claude)</strong> running the per-app decision loop — deciding what evidence is enough, judging self-serve vs gated, flagging low confidence.
+    <strong>Composio is not the agent — it's the tool layer the agent calls</strong>: the toolkit-catalog lookup and a Composio-hosted, no-key web search/fetch tool are how the agent gets its evidence, the same way any Composio customer wires tools into their own agent.
+  </p>
+  <div class="flow">
+    <div class="step">1. Check Composio's own toolkit catalog<br><span style="color:var(--text-muted);">(<code>client.toolkits.get(slug)</code> — no key needed, structured auth + tool-count data)</span></div>
+    <div class="arrow">→</div>
+    <div class="step">2. If no toolkit: Composio-hosted web search + fetch<br><span style="color:var(--text-muted);">(<code>COMPOSIO_SEARCH_WEB</code> / <code>_FETCH_URL_CONTENT</code> — no third-party key)</span></div>
+    <div class="arrow">→</div>
+    <div class="step">3. Claude extracts the structured record<br><span style="color:var(--text-muted);">(Anthropic structured outputs, self-reported confidence + evidence quote)</span></div>
+  </div>
+  <div class="card">
+    <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:10px;">Where a human was needed (from the real run's log)</div>
+    <div class="kv">
+      <dt>Composio catalog hits</dt><dd>{{ log_counts.get("composio_hit", 0) }} apps — auth/tool-count pulled straight from Composio's own data, high confidence</dd>
+      <dt>Web search fallback</dt><dd>{{ log_counts.get("web_search_used", 0) }} apps — no Composio toolkit existed, agent searched the open web</dd>
+      <dt>Flagged low-confidence</dt><dd>{{ log_counts.get("low_confidence", 0) }} apps — agent itself said "don't fully trust this," logged for the verification sample</dd>
+      <dt>Hard failures</dt><dd>{{ log_counts.get("hard_failure", 0) }} apps — search/fetch returned nothing or the extraction call errored; these are the honest gaps</dd>
+    </div>
+  </div>
+  <p class="lede" style="margin-top:14px; font-size:0.85rem;">
+    A real pipeline bug surfaced during a 4-app test before the full run: when Composio already had a toolkit, the evidence handed to the model only covered auth scheme and API breadth — not pricing or self-serve gating — and the model was filling that gap from its own training knowledge instead of the evidence, violating the "evidence only" instruction. Fixed by always running a supplementary self-serve/pricing web search even when a Composio toolkit exists, then re-tested before the full 100-app run. See <code>run_log/transcript_notes.md</code> for the full run's log.
+  </p>
+</section>
+
+<section id="proof">
+  <h2><span class="num">04</span>The proof</h2>
+  <p class="lede">This isn't a chat transcript — it's a script you can run.</p>
+  <pre>git clone &lt;this repo&gt;
+cd composio-app-ops
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # fill in COMPOSIO_API_KEY + ANTHROPIC_API_KEY
+python agent/research_agent.py          # runs the real pipeline, checkpoints to data/results.json
+python verify/verify_sample.py          # builds the pass-1/pass-2 verification sample
+python site/build_site.py               # regenerates this page</pre>
+  <p class="lede" style="font-size:0.85rem;">See <code>README.md</code> for the full setup and what each script does.</p>
+</section>
+
+<section id="verification">
+  <h2><span class="num">05</span>Verification</h2>
+  {% if verification and verification.checked_count > 0 %}
+  <p class="lede">
+    {{ verification.checked_count }}/{{ verification.total_sample }} sampled apps (stratified: one per category + the lowest-confidence records) hand-checked against their real docs, across the three highest-risk fields — self-serve, auth methods, buildability verdict. {{ verification.p1_total }} field-level judgments per pass.
+  </p>
+  <div class="tiles" style="grid-template-columns: repeat(2, 1fr); max-width:500px;">
+    <div class="card tile">
+      <div class="label">Pass 1 accuracy</div>
+      <div class="value">{{ verification.pass1_acc }}% <small>{{ verification.p1_correct }}/{{ verification.p1_total }}</small></div>
+      <div class="note">first extraction, as shipped in results.json</div>
+    </div>
+    <div class="card tile">
+      <div class="label">Pass 2 accuracy</div>
+      <div class="value">{{ verification.pass2_acc }}% <small>{{ verification.p2_correct }}/{{ verification.p2_total }}</small></div>
+      <div class="note">after the grounding/critic re-check</div>
+    </div>
+  </div>
+
+  <p class="lede" style="margin-top:16px; font-size:0.9rem;">
+    <strong>Honest headline: net accuracy on this sample stayed flat</strong> ({{ verification.pass1_acc }}% → {{ verification.pass2_acc }}%), not because the critic pass didn't work, but because it fixed a real mistake on one app while introducing a new one on another. That's a more credible result than a clean before/after number, so it's reported as found. A separate, real, and unambiguous improvement did happen earlier: a pipeline bug caught in a 4-app test before the full run (see § The Agent) — the self-serve field was being answered from training knowledge instead of evidence — was fixed before any of these 100 records were produced.
+  </p>
+
+  {% if verification.fixes %}
+  <div class="card" style="margin-top:14px;">
+    <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:8px;"><span class="badge badge-good">fixed</span> pass 2 corrected pass 1</div>
+    {% for f in verification.fixes %}
+    <div style="margin-bottom:8px; font-size:0.85rem;"><strong>{{ f.app }}</strong> · <code>{{ f.field }}</code><br><span style="color:var(--text-secondary);">{{ f.note }}</span></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if verification.regressions %}
+  <div class="card" style="margin-top:14px;">
+    <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:8px;"><span class="badge badge-critical">regressed</span> pass 2 broke what pass 1 had right</div>
+    {% for r in verification.regressions %}
+    <div style="margin-bottom:8px; font-size:0.85rem;"><strong>{{ r.app }}</strong> · <code>{{ r.field }}</code><br><span style="color:var(--text-secondary);">{{ r.note }}</span></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="card table-scroll" style="margin-top:14px;">
+    <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:10px;">Full sample — every field judgment</div>
+    <table>
+      <thead><tr><th>App</th><th>Field</th><th>Pass 1</th><th>Pass 2</th><th>Note</th></tr></thead>
+      <tbody>
+        {% for entry in verification.sample %}
+          {% for field, j in entry.human.fields.items() %}
+          <tr>
+            <td class="name">{{ entry.name }}</td>
+            <td>{{ field }}</td>
+            <td>{% if j.pass1_correct %}<span class="badge badge-good">correct</span>{% else %}<span class="badge badge-critical">wrong</span>{% endif %}</td>
+            <td>{% if j.pass2_correct %}<span class="badge badge-good">correct</span>{% else %}<span class="badge badge-critical">wrong</span>{% endif %}</td>
+            <td class="one-liner">{{ j.note }}</td>
+          </tr>
+          {% endfor %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="lede">Verification sample built (<code>data/verification.json</code>) — pass-1/pass-2 machine records are in place; the human cross-check against live docs is being completed. Run <code>python site/build_site.py</code> again after <code>data/verification.json</code>'s <code>human.checked</code> fields are filled in to see the accuracy table here.</p>
+  {% endif %}
+</section>
+
+<footer>
+  Generated by <code>site/build_site.py</code> from <code>data/results.json</code>. Built for the Composio AI Product Ops Intern take-home.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  const rows = Array.from(document.querySelectorAll('#findings-table tbody tr'));
+  const catSelect = document.getElementById('filter-category');
+  const cats = [...new Set(rows.map(r => r.dataset.category))].sort();
+  cats.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    catSelect.appendChild(opt);
+  });
+
+  function applyFilters() {
+    const text = document.getElementById('filter-text').value.toLowerCase();
+    const cat = catSelect.value;
+    const ss = document.getElementById('filter-selfserve').value;
+    const verdict = document.getElementById('filter-verdict').value;
+    rows.forEach(r => {
+      const show = (!text || r.dataset.name.includes(text))
+        && (!cat || r.dataset.category === cat)
+        && (!ss || r.dataset.selfserve === ss)
+        && (!verdict || r.dataset.verdict === verdict);
+      r.style.display = show ? '' : 'none';
+    });
+  }
+  ['filter-text', 'filter-category', 'filter-selfserve', 'filter-verdict'].forEach(id => {
+    document.getElementById(id).addEventListener('input', applyFilters);
+  });
+
+  let sortState = {};
+  document.querySelectorAll('#findings-table th[data-key]').forEach((th, idx) => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.key;
+      const asc = !(sortState[key] === 'asc');
+      sortState = { [key]: asc ? 'asc' : 'desc' };
+      const tbody = document.querySelector('#findings-table tbody');
+      const sorted = rows.slice().sort((a, b) => {
+        const av = a.children[idx].textContent.trim().toLowerCase();
+        const bv = b.children[idx].textContent.trim().toLowerCase();
+        return asc ? av.localeCompare(bv) : bv.localeCompare(av);
+      });
+      sorted.forEach(r => tbody.appendChild(r));
+    });
+  });
+})();
+</script>
+</body>
+</html>

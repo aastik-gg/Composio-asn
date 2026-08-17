@@ -1,0 +1,167 @@
+# Research agent run log
+
+- `2026-08-17 13:48:00 UTC` **[composio_hit]** #1 Salesforce — toolkit slug=salesforce, tools=184.0
+- `2026-08-17 13:48:06 UTC` **[web_search_used]** #1 Salesforce — searched self-serve/pricing evidence, top hit https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_oauth_and_connected_apps.htm
+- `2026-08-17 13:48:15 UTC` **[composio_hit]** #2 HubSpot — toolkit slug=hubspot, tools=244.0
+- `2026-08-17 13:48:20 UTC` **[web_search_used]** #2 HubSpot — searched self-serve/pricing evidence, top hit https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview
+- `2026-08-17 13:48:28 UTC` **[composio_hit]** #3 Pipedrive — toolkit slug=pipedrive, tools=399.0
+- `2026-08-17 13:48:33 UTC` **[web_search_used]** #3 Pipedrive — searched self-serve/pricing evidence, top hit https://developers.pipedrive.com/docs/api/v1
+- `2026-08-17 13:48:41 UTC` **[composio_hit]** #4 Attio — toolkit slug=attio, tools=99.0
+- `2026-08-17 13:48:46 UTC` **[web_search_used]** #4 Attio — searched self-serve/pricing evidence, top hit https://docs.attio.com/rest-api/guides/authentication
+- `2026-08-17 13:48:59 UTC` **[web_search_used]** #5 Twenty — searched self-serve/pricing evidence, top hit https://docs.twenty.com/developers/extend/api
+- `2026-08-17 13:49:15 UTC` **[web_search_used]** #6 Podio — searched self-serve/pricing evidence, top hit https://apis.io/providers/podio/
+- `2026-08-17 13:49:23 UTC` **[composio_hit]** #7 Zoho CRM — toolkit slug=zoho, tools=57.0
+- `2026-08-17 13:49:27 UTC` **[web_search_used]** #7 Zoho CRM — searched self-serve/pricing evidence, top hit https://www.zoho.com/crm/developer/docs/api/v8/auth-request.html
+- `2026-08-17 13:49:34 UTC` **[composio_hit]** #8 Close — toolkit slug=close, tools=6.0
+- `2026-08-17 13:49:38 UTC` **[web_search_used]** #8 Close — searched self-serve/pricing evidence, top hit https://help.close.com/docs/api-keys-oauth
+- `2026-08-17 13:49:51 UTC` **[web_search_used]** #9 Copper — searched self-serve/pricing evidence, top hit https://developer.copper.com/introduction/authentication.html
+- `2026-08-17 13:50:06 UTC` **[web_search_used]** #10 DealCloud — searched self-serve/pricing evidence, top hit https://api.docs.dealcloud.com/docs/apikeys
+- `2026-08-17 13:50:14 UTC` **[composio_hit]** #11 Zendesk — toolkit slug=zendesk, tools=451.0
+- `2026-08-17 13:50:19 UTC` **[web_search_used]** #11 Zendesk — searched self-serve/pricing evidence, top hit https://developer.zendesk.com/api-reference/introduction/security-and-auth/
+- `2026-08-17 13:50:26 UTC` **[composio_hit]** #12 Intercom — toolkit slug=intercom, tools=133.0
+- `2026-08-17 13:50:30 UTC` **[web_search_used]** #12 Intercom — searched self-serve/pricing evidence, top hit https://developers.intercom.com/docs
+- `2026-08-17 13:50:37 UTC` **[composio_hit]** #13 Freshdesk — toolkit slug=freshdesk, tools=178.0
+- `2026-08-17 13:50:41 UTC` **[web_search_used]** #13 Freshdesk — searched self-serve/pricing evidence, top hit https://developers.freshdesk.com/
+- `2026-08-17 13:50:48 UTC` **[composio_hit]** #14 Front — toolkit slug=front, tools=0.0
+- `2026-08-17 13:50:53 UTC` **[web_search_used]** #14 Front — searched self-serve/pricing evidence, top hit https://dev.frontapp.com/docs/create-and-manage-apps
+- `2026-08-17 13:51:05 UTC` **[web_search_used]** #15 Pylon — searched self-serve/pricing evidence, top hit https://raw.githubusercontent.com/api-evangelist/pylon/refs/heads/main/openapi/pylon-openapi.yml
+- `2026-08-17 13:51:17 UTC` **[web_search_used]** #16 LiveAgent — searched self-serve/pricing evidence, top hit https://support.liveagent.com/741982-API-key
+- `2026-08-17 13:51:24 UTC` **[composio_hit]** #17 Plain — toolkit slug=plain, tools=22.0
+- `2026-08-17 13:51:29 UTC` **[web_search_used]** #17 Plain — searched self-serve/pricing evidence, top hit https://help.plain.com/article/api-quickstart
+- `2026-08-17 13:51:37 UTC` **[composio_hit]** #18 Help Scout — toolkit slug=help_scout, tools=129.0
+- `2026-08-17 13:51:42 UTC` **[web_search_used]** #18 Help Scout — searched self-serve/pricing evidence, top hit https://developer.helpscout.com/mailbox-api/overview/authentication/
+- `2026-08-17 13:51:51 UTC` **[composio_hit]** #19 Gorgias — toolkit slug=gorgias, tools=32.0
+- `2026-08-17 13:51:55 UTC` **[web_search_used]** #19 Gorgias — searched self-serve/pricing evidence, top hit https://developers.gorgias.com/docs/access-tokens-api-keys
+- `2026-08-17 13:52:07 UTC` **[web_search_used]** #20 Gladly — searched self-serve/pricing evidence, top hit https://developer.gladly.com/rest/
+- `2026-08-17 13:52:15 UTC` **[composio_hit]** #21 Slack — toolkit slug=slack, tools=158.0
+- `2026-08-17 13:52:20 UTC` **[web_search_used]** #21 Slack — searched self-serve/pricing evidence, top hit http://docs.slack.dev/authentication/installing-with-oauth
+- `2026-08-17 13:52:37 UTC` **[web_search_used]** #22 Twilio — searched self-serve/pricing evidence, top hit https://www.twilio.com/docs/usage/requests-to-twilio
+- `2026-08-17 13:52:45 UTC` **[composio_hit]** #23 Zoho Cliq — toolkit slug=zoho, tools=57.0
+- `2026-08-17 13:52:50 UTC` **[web_search_used]** #23 Zoho Cliq — searched self-serve/pricing evidence, top hit https://www.zoho.com/cliq/help/restapi/v3/oauth/
+- `2026-08-17 13:53:02 UTC` **[web_search_used]** #24 Lark (Larksuite) — searched self-serve/pricing evidence, top hit https://open.larksuite.com/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM
+- `2026-08-17 13:53:15 UTC` **[web_search_used]** #25 Pumble — searched self-serve/pricing evidence, top hit https://cake-com.github.io/pumble-node-sdk/authorization.html
+- `2026-08-17 13:53:24 UTC` **[composio_hit]** #26 Discord — toolkit slug=discord, tools=23.0
+- `2026-08-17 13:53:29 UTC` **[web_search_used]** #26 Discord — searched self-serve/pricing evidence, top hit https://docs.discord.com/developers/topics/oauth2
+- `2026-08-17 13:53:36 UTC` **[composio_hit]** #27 Telegram — toolkit slug=telegram, tools=18.0
+- `2026-08-17 13:53:41 UTC` **[web_search_used]** #27 Telegram — searched self-serve/pricing evidence, top hit https://core.telegram.org/api/obtaining_api_id
+- `2026-08-17 13:53:50 UTC` **[composio_hit]** #28 WhatsApp Business — toolkit slug=whatsapp, tools=57.0
+- `2026-08-17 13:53:54 UTC` **[web_search_used]** #28 WhatsApp Business — searched self-serve/pricing evidence, top hit https://developers.facebook.com/docs/whatsapp/embedded-signup/
+- `2026-08-17 13:54:07 UTC` **[web_search_used]** #29 Aircall — searched self-serve/pricing evidence, top hit https://developer.aircall.io/docs/authentication
+- `2026-08-17 13:54:19 UTC` **[web_search_used]** #30 Vonage — searched self-serve/pricing evidence, top hit https://developer.vonage.com/en/getting-started/overview
+- `2026-08-17 13:54:26 UTC` **[composio_hit]** #31 Google Ads — toolkit slug=googleads, tools=22.0
+- `2026-08-17 13:54:30 UTC` **[web_search_used]** #31 Google Ads — searched self-serve/pricing evidence, top hit https://developers.google.com/google-ads/api/docs/get-started/dev-token
+- `2026-08-17 13:54:41 UTC` **[composio_hit]** #32 Meta Ads — toolkit slug=metaads, tools=51.0
+- `2026-08-17 13:54:46 UTC` **[web_search_used]** #32 Meta Ads — searched self-serve/pricing evidence, top hit https://developers.facebook.com/docs/marketing-api/get-started/
+- `2026-08-17 13:54:53 UTC` **[composio_hit]** #33 LinkedIn Ads — toolkit slug=linkedin_ads, tools=28.0
+- `2026-08-17 13:54:57 UTC` **[web_search_used]** #33 LinkedIn Ads — searched self-serve/pricing evidence, top hit https://learn.microsoft.com/en-us/linkedin/marketing/integrations/marketing-tiers?view=li-lms-2026-05
+- `2026-08-17 13:55:08 UTC` **[web_search_used]** #34 GoHighLevel — searched self-serve/pricing evidence, top hit https://help.gohighlevel.com/support/solutions/articles/155000000136-how-to-get-started-with-the-developer-s-marketplace
+- `2026-08-17 13:55:15 UTC` **[composio_hit]** #35 Mailchimp — toolkit slug=mailchimp, tools=272.0
+- `2026-08-17 13:55:20 UTC` **[web_search_used]** #35 Mailchimp — searched self-serve/pricing evidence, top hit https://mailchimp.com/developer/marketing/docs/fundamentals/
+- `2026-08-17 13:55:27 UTC` **[composio_hit]** #36 Klaviyo — toolkit slug=klaviyo, tools=225.0
+- `2026-08-17 13:55:30 UTC` **[web_search_used]** #36 Klaviyo — searched self-serve/pricing evidence, top hit https://developers.klaviyo.com/en/docs/authenticate_
+- `2026-08-17 13:55:42 UTC` **[web_search_used]** #37 systeme.io — searched self-serve/pricing evidence, top hit https://developer.systeme.io/reference/api
+- `2026-08-17 13:55:50 UTC` **[composio_hit]** #38 Pinterest — toolkit slug=pinterest, tools=24.0
+- `2026-08-17 13:55:54 UTC` **[web_search_used]** #38 Pinterest — searched self-serve/pricing evidence, top hit https://developers.pinterest.com/docs/getting-started/authentication/
+- `2026-08-17 13:56:07 UTC` **[web_search_used]** #39 Threads (Meta) — searched self-serve/pricing evidence, top hit https://developers.facebook.com/docs/threads/get-started/
+- `2026-08-17 13:56:16 UTC` **[composio_hit]** #40 SendGrid — toolkit slug=sendgrid, tools=359.0
+- `2026-08-17 13:56:21 UTC` **[web_search_used]** #40 SendGrid — searched self-serve/pricing evidence, top hit https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/authentication
+- `2026-08-17 13:56:29 UTC` **[composio_hit]** #41 Shopify — toolkit slug=shopify, tools=315.0
+- `2026-08-17 13:56:40 UTC` **[web_search_used]** #41 Shopify — searched self-serve/pricing evidence, top hit https://shopify.dev/docs/api/usage/authentication
+- `2026-08-17 13:56:54 UTC` **[web_search_used]** #42 WooCommerce — searched self-serve/pricing evidence, top hit https://developer.woocommerce.com/docs/apis/rest-api/
+- `2026-08-17 13:57:06 UTC` **[web_search_used]** #43 BigCommerce — searched self-serve/pricing evidence, top hit https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts
+- `2026-08-17 13:57:15 UTC` **[composio_hit]** #44 Salesforce Commerce Cloud — toolkit slug=salesforce, tools=184.0
+- `2026-08-17 13:57:20 UTC` **[web_search_used]** #44 Salesforce Commerce Cloud — searched self-serve/pricing evidence, top hit https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization.html
+- `2026-08-17 13:57:34 UTC` **[web_search_used]** #45 Magento (Adobe Commerce) — searched self-serve/pricing evidence, top hit https://developer.adobe.com/commerce/webapi/rest/authentication/
+- `2026-08-17 13:57:49 UTC` **[web_search_used]** #46 Squarespace — searched self-serve/pricing evidence, top hit https://developers.squarespace.com/changes/self-service-oauth-credential-management
+- `2026-08-17 13:58:03 UTC` **[web_search_used]** #47 Ecwid — searched self-serve/pricing evidence, top hit https://docs.ecwid.com/get-started/make-your-first-api-request
+- `2026-08-17 13:58:12 UTC` **[composio_hit]** #48 Gumroad — toolkit slug=gumroad, tools=7.0
+- `2026-08-17 13:58:16 UTC` **[web_search_used]** #48 Gumroad — searched self-serve/pricing evidence, top hit https://rollout.com/integration-guides/gumroad/api-essentials
+- `2026-08-17 13:58:25 UTC` **[composio_hit]** #49 Amazon Selling Partner — toolkit slug=amazon, tools=0.0
+- `2026-08-17 13:58:30 UTC` **[web_search_used]** #49 Amazon Selling Partner — searched self-serve/pricing evidence, top hit https://developer-docs.amazon.com/sp-api/lang-US/docs/self-authorization
+- `2026-08-17 13:58:43 UTC` **[web_search_used]** #50 fanbasis — searched self-serve/pricing evidence, top hit https://github.com/subtain-haider/laravel-payments/blob/main/docs/gateways/fanbasis.md
+- `2026-08-17 13:58:51 UTC` **[composio_hit]** #51 DataForSEO — toolkit slug=dataforseo, tools=312.0
+- `2026-08-17 13:58:56 UTC` **[web_search_used]** #51 DataForSEO — searched self-serve/pricing evidence, top hit https://docs.dataforseo.com/v3/auth/
+- `2026-08-17 13:59:09 UTC` **[web_search_used]** #52 SE Ranking — searched self-serve/pricing evidence, top hit https://seranking.com/api/data/getting-started/
+- `2026-08-17 13:59:17 UTC` **[composio_hit]** #53 Ahrefs — toolkit slug=ahrefs, tools=40.0
+- `2026-08-17 13:59:21 UTC` **[web_search_used]** #53 Ahrefs — searched self-serve/pricing evidence, top hit https://docs.ahrefs.com/
+- `2026-08-17 13:59:29 UTC` **[composio_hit]** #54 MrScraper — toolkit slug=mrscraper, tools=11.0
+- `2026-08-17 13:59:34 UTC` **[web_search_used]** #54 MrScraper — searched self-serve/pricing evidence, top hit https://docs.mrscraper.com/docs/getting-started/api-token
+- `2026-08-17 13:59:48 UTC` **[composio_hit]** #55 Apify — toolkit slug=apify, tools=112.0
+- `2026-08-17 13:59:52 UTC` **[web_search_used]** #55 Apify — searched self-serve/pricing evidence, top hit https://docs.apify.com/integrations/api
+- `2026-08-17 14:00:00 UTC` **[composio_hit]** #56 Firecrawl — toolkit slug=firecrawl, tools=29.0
+- `2026-08-17 14:00:06 UTC` **[web_search_used]** #56 Firecrawl — searched self-serve/pricing evidence, top hit https://docs.firecrawl.dev/api-reference/v2-introduction
+- `2026-08-17 14:00:15 UTC` **[composio_hit]** #57 Bright Data — toolkit slug=brightdata, tools=10.0
+- `2026-08-17 14:00:21 UTC` **[web_search_used]** #57 Bright Data — searched self-serve/pricing evidence, top hit https://docs.brightdata.com/api-reference/authentication
+- `2026-08-17 14:00:41 UTC` **[web_search_used]** #58 Sherlock — searched self-serve/pricing evidence, top hit https://www.emailsherlock.com/api/docs
+- `2026-08-17 14:00:49 UTC` **[low_confidence]** #58 Sherlock — confidence=0.15 verdict=blocked
+- `2026-08-17 14:00:54 UTC` **[web_search_used]** #59 Waterfall.io — searched self-serve/pricing evidence, top hit https://docs.waterfall.io/v1/api-keys-overview
+- `2026-08-17 14:01:11 UTC` **[web_search_used]** #60 Clay — searched self-serve/pricing evidence, top hit https://developers.clay.com/public-api/authentication
+- `2026-08-17 14:01:23 UTC` **[composio_hit]** #61 GitHub — toolkit slug=github, tools=871.0
+- `2026-08-17 14:01:28 UTC` **[web_search_used]** #61 GitHub — searched self-serve/pricing evidence, top hit https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api
+- `2026-08-17 14:01:42 UTC` **[composio_hit]** #62 Vercel — toolkit slug=vercel, tools=131.0
+- `2026-08-17 14:01:47 UTC` **[web_search_used]** #62 Vercel — searched self-serve/pricing evidence, top hit https://vercel.com/docs/rest-api/authentication
+- `2026-08-17 14:02:00 UTC` **[web_search_used]** #63 Netlify — searched self-serve/pricing evidence, top hit https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/
+- `2026-08-17 14:02:08 UTC` **[composio_hit]** #64 Cloudflare — toolkit slug=cloudflare, tools=20.0
+- `2026-08-17 14:02:12 UTC` **[web_search_used]** #64 Cloudflare — searched self-serve/pricing evidence, top hit https://developers.cloudflare.com/fundamentals/api/get-started/
+- `2026-08-17 14:02:20 UTC` **[composio_hit]** #65 Supabase — toolkit slug=supabase, tools=124.0
+- `2026-08-17 14:02:24 UTC` **[web_search_used]** #65 Supabase — searched self-serve/pricing evidence, top hit https://supabase.com/docs/guides/getting-started/api-keys
+- `2026-08-17 14:02:32 UTC` **[composio_hit]** #66 Neo4j — toolkit slug=neo4j, tools=21.0
+- `2026-08-17 14:02:37 UTC` **[web_search_used]** #66 Neo4j — searched self-serve/pricing evidence, top hit https://neo4j.com/docs/operations-manual/current/authentication-authorization/
+- `2026-08-17 14:02:47 UTC` **[composio_hit]** #67 Snowflake — toolkit slug=snowflake, tools=16.0
+- `2026-08-17 14:02:51 UTC` **[web_search_used]** #67 Snowflake — searched self-serve/pricing evidence, top hit https://docs.snowflake.com/en/en/developer-guide/snowflake-rest-api/authentication
+- `2026-08-17 14:03:06 UTC` **[web_search_used]** #68 MongoDB Atlas — searched self-serve/pricing evidence, top hit https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/
+- `2026-08-17 14:03:13 UTC` **[composio_hit]** #69 Datadog — toolkit slug=datadog, tools=64.0
+- `2026-08-17 14:03:18 UTC` **[web_search_used]** #69 Datadog — searched self-serve/pricing evidence, top hit https://docs.datadoghq.com/api/latest/authentication/
+- `2026-08-17 14:03:27 UTC` **[composio_hit]** #70 Sentry — toolkit slug=sentry, tools=209.0
+- `2026-08-17 14:03:32 UTC` **[web_search_used]** #70 Sentry — searched self-serve/pricing evidence, top hit https://docs.sentry.io/api/auth/
+- `2026-08-17 14:03:39 UTC` **[composio_hit]** #71 Notion — toolkit slug=notion, tools=53.0
+- `2026-08-17 14:03:44 UTC` **[web_search_used]** #71 Notion — searched self-serve/pricing evidence, top hit https://developers.notion.com/guides/get-started/authorization
+- `2026-08-17 14:03:54 UTC` **[composio_hit]** #72 Airtable — toolkit slug=airtable, tools=24.0
+- `2026-08-17 14:04:00 UTC` **[web_search_used]** #72 Airtable — searched self-serve/pricing evidence, top hit https://airtable.com/developers/web/api/authentication
+- `2026-08-17 14:04:09 UTC` **[composio_hit]** #73 Linear — toolkit slug=linear, tools=46.0
+- `2026-08-17 14:04:13 UTC` **[web_search_used]** #73 Linear — searched self-serve/pricing evidence, top hit https://linear.app/developers
+- `2026-08-17 14:04:22 UTC` **[composio_hit]** #74 Jira — toolkit slug=jira, tools=97.0
+- `2026-08-17 14:04:28 UTC` **[web_search_used]** #74 Jira — searched self-serve/pricing evidence, top hit https://developer.atlassian.com/cloud/jira/platform/security-for-other-integrations/
+- `2026-08-17 14:04:37 UTC` **[composio_hit]** #75 Asana — toolkit slug=asana, tools=153.0
+- `2026-08-17 14:04:42 UTC` **[web_search_used]** #75 Asana — searched self-serve/pricing evidence, top hit https://developers.asana.com/docs/authentication
+- `2026-08-17 14:04:55 UTC` **[web_search_used]** #76 Monday.com — searched self-serve/pricing evidence, top hit https://developer.monday.com/api-reference/docs/authentication
+- `2026-08-17 14:05:02 UTC` **[composio_hit]** #77 ClickUp — toolkit slug=clickup, tools=162.0
+- `2026-08-17 14:05:07 UTC` **[web_search_used]** #77 ClickUp — searched self-serve/pricing evidence, top hit https://developer.clickup.com/docs/authentication
+- `2026-08-17 14:05:18 UTC` **[composio_hit]** #78 Coda — toolkit slug=coda, tools=109.0
+- `2026-08-17 14:05:22 UTC` **[web_search_used]** #78 Coda — searched self-serve/pricing evidence, top hit https://apis.io/security/coda/coda-authentication/
+- `2026-08-17 14:05:37 UTC` **[web_search_used]** #79 Smartsheet — searched self-serve/pricing evidence, top hit https://developers.smartsheet.com/api/smartsheet/guides/basics/authentication
+- `2026-08-17 14:05:47 UTC` **[composio_hit]** #80 Harvest — toolkit slug=harvest, tools=57.0
+- `2026-08-17 14:05:51 UTC` **[web_search_used]** #80 Harvest — searched self-serve/pricing evidence, top hit https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/
+- `2026-08-17 14:06:02 UTC` **[composio_hit]** #81 Stripe — toolkit slug=stripe, tools=425.0
+- `2026-08-17 14:06:07 UTC` **[web_search_used]** #81 Stripe — searched self-serve/pricing evidence, top hit https://docs.stripe.com/api/authentication
+- `2026-08-17 14:06:21 UTC` **[web_search_used]** #82 Plaid — searched self-serve/pricing evidence, top hit https://plaid.com/docs/api/
+- `2026-08-17 14:06:37 UTC` **[web_search_used]** #83 Binance — searched self-serve/pricing evidence, top hit https://www.binance.info/en/support/faq/detail/360002502072
+- `2026-08-17 14:06:56 UTC` **[web_search_used]** #84 Paygent Connect — searched self-serve/pricing evidence, top hit https://docs.paygent.to/getting-started/quickstart/
+- `2026-08-17 14:07:09 UTC` **[web_search_used]** #85 iPayX — searched self-serve/pricing evidence, top hit https://releases.ipospays.com/self-service-api-credentials-and-access
+- `2026-08-17 14:07:16 UTC` **[low_confidence]** #85 iPayX — confidence=0.1 verdict=blocked
+- `2026-08-17 14:07:17 UTC` **[composio_hit]** #86 QuickBooks — toolkit slug=quickbooks, tools=114.0
+- `2026-08-17 14:07:23 UTC` **[web_search_used]** #86 QuickBooks — searched self-serve/pricing evidence, top hit https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/faq
+- `2026-08-17 14:07:30 UTC` **[composio_hit]** #87 Xero — toolkit slug=xero, tools=53.0
+- `2026-08-17 14:07:36 UTC` **[web_search_used]** #87 Xero — searched self-serve/pricing evidence, top hit https://developer.xero.com/
+- `2026-08-17 14:07:43 UTC` **[composio_hit]** #88 Brex — toolkit slug=brex, tools=84.0
+- `2026-08-17 14:07:47 UTC` **[web_search_used]** #88 Brex — searched self-serve/pricing evidence, top hit https://developer.brex.com/guides/authentication
+- `2026-08-17 14:07:55 UTC` **[composio_hit]** #89 Ramp — toolkit slug=ramp, tools=88.0
+- `2026-08-17 14:07:58 UTC` **[web_search_used]** #89 Ramp — searched self-serve/pricing evidence, top hit https://docs.ramp.com/llms-guides/authorization.txt
+- `2026-08-17 14:08:11 UTC` **[web_search_used]** #90 PitchBook — searched self-serve/pricing evidence, top hit https://scrapegraphai.com/blog/pitchbook-api
+- `2026-08-17 14:08:22 UTC` **[web_search_used]** #91 NotebookLM — searched self-serve/pricing evidence, top hit https://github.com/HenriqueCosta05/notebooklm-ts-api
+- `2026-08-17 14:08:36 UTC` **[web_search_used]** #92 Otter AI — searched self-serve/pricing evidence, top hit https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API
+- `2026-08-17 14:08:43 UTC` **[composio_hit]** #93 Fathom — toolkit slug=fathom, tools=7.0
+- `2026-08-17 14:08:47 UTC` **[web_search_used]** #93 Fathom — searched self-serve/pricing evidence, top hit https://developers.fathom.ai/api-overview
+- `2026-08-17 14:08:53 UTC` **[composio_hit]** #94 Consensus — toolkit slug=consensus, tools=1.0
+- `2026-08-17 14:08:57 UTC` **[web_search_used]** #94 Consensus — searched self-serve/pricing evidence, top hit https://agentsapis.com/consensus-api/
+- `2026-08-17 14:09:12 UTC` **[web_search_used]** #95 Reducto — searched self-serve/pricing evidence, top hit https://reducto.ai/developers
+- `2026-08-17 14:09:25 UTC` **[web_search_used]** #96 Devin — searched self-serve/pricing evidence, top hit https://docs.devin.ai/api-reference/authentication
+- `2026-08-17 14:09:38 UTC` **[web_search_used]** #97 higgsfield — searched self-serve/pricing evidence, top hit https://docs.higgsfield.ai/docs/how-to/introduction
+- `2026-08-17 14:09:51 UTC` **[web_search_used]** #98 Mermaid CLI — searched self-serve/pricing evidence, top hit https://datamermaid.org/documentation/mermaid-api
+- `2026-08-17 14:09:59 UTC` **[low_confidence]** #98 Mermaid CLI — confidence=0.2 verdict=partial
+- `2026-08-17 14:10:00 UTC` **[composio_hit]** #99 YouTube Transcript — toolkit slug=youtube, tools=48.0
+- `2026-08-17 14:10:06 UTC` **[web_search_used]** #99 YouTube Transcript — searched self-serve/pricing evidence, top hit https://developers.google.com/youtube/v3/guides/implementation/captions
+- `2026-08-17 14:10:19 UTC` **[web_search_used]** #100 Grain — searched self-serve/pricing evidence, top hit https://support.grain.com/en/articles/15507288-grain-api
+- `2026-08-17 14:12:19 UTC` **[low_confidence]** #44 Salesforce Commerce Cloud — confidence=0.35 verdict=partial
+- `2026-08-17 14:12:42 UTC` **[low_confidence]** #58 Sherlock — confidence=0.1 verdict=blocked
+- `2026-08-17 14:13:21 UTC` **[low_confidence]** #85 iPayX — confidence=0.1 verdict=blocked
